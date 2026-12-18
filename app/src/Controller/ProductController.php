@@ -2,25 +2,30 @@
 
 namespace App\Controller;
 
+use App\DTO\Pagination;
+use App\DTO\Search;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
 class ProductController extends AbstractController
 {
     #[Route(path: '/products', name: 'app_product_index')]
-    public function list(Request $request): Response
-    {
-        $page = $request->query->getInt('page', 1);
-        $limit = $request->query->getInt('limit', 10);
-        $term = $request->query->getString('term', '');
-
+    public function list(
+        Request $request,
+        #[MapQueryString] Pagination $pagination = new Pagination(),
+        #[MapRequestPayload] Search $search = new Search(),
+        #[MapQueryParameter] string $term = '',
+    ): Response {
         if ($request->isMethod('POST')) {
             dd(
-                $request->request->all(),
-                $request->request->getString('term', ''),
-                $request->getPayload()->getString('term', '')
+                $term,
+                $pagination,
+                $search,
             );
         }
 
