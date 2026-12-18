@@ -24,8 +24,6 @@ class ProductController extends AbstractController
             );
         }
 
-        dd($page, $limit, $term);
-
         return $this->render('product/list.html.twig');
     }
 }
