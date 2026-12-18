@@ -2,16 +2,15 @@
 
 namespace App\Controller;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class PageController
+class PageController extends AbstractController
 {
     #[Route(path: '/', name: 'app_homepage')]
     public function index(): Response
     {
-        return new Response(
-            '<html><body><h1>Hello World!</h1></body></html>'
-        );
+        return $this->render('page/index.html.twig');
     }
 }
